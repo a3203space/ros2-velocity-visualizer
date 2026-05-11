@@ -1,0 +1,41 @@
+/velocity_visualizer:
+  ros__parameters:
+    # 订阅的里程计话题
+    odom_topic: "/red_standard_robot1/odometry"
+
+    # 发布给 RViz2 的 MarkerArray 话题
+    marker_topic: "/velocity_marker"
+
+    # Marker 使用的 TF frame
+    # 空字符串表示使用 odom 消息 header.frame_id
+    marker_frame: "odom"
+
+    # Marker 保留时间。不要小于 odom 发布周期，否则 RViz 会闪烁
+    marker_lifetime: 1.0
+
+    # 缩放系数（越大箭头越长）
+    linear_scale: 3.0       # 线速度箭头长度
+    angular_scale: 0.3      # 角速度指示器高度
+    accel_scale: 1.0        # 加速度箭头长度
+
+    # 最小显示阈值（避免静止时抖动）
+    min_speed_threshold: 0.03
+    min_accel_threshold: 0.12
+
+    # 加速度由速度差分得到，容易抖；越小越平滑，建议 0.1~0.3
+    accel_smoothing_alpha: 0.10
+
+    # 颜色变成全红时的速度值
+    max_speed_for_color: 2.0
+
+    # 是否显示各组件
+    show_linear: true
+    show_angular: false
+    show_acceleration: false
+    show_trajectory: false
+
+    # 历史缓存大小（用于加速度计算和轨迹）
+    history_size: 100
+
+    # 箭头粗细
+    arrow_width: 0.10
